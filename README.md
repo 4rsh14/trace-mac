@@ -202,6 +202,17 @@ The tests run on any platform — the Mach code is `cfg`-gated, so
 binary needs the macOS SDK, so a distributable binary (or `.app`
 bundle) must be built on a real Mac or a CI macOS runner.
 
+## Related projects & sites
+
+- **This project's site:** [4rsh14.github.io/trace-mac](https://4rsh14.github.io/trace-mac/)
+- **Linux GUI sibling** — the original port this one follows, same UI and JSONL format:
+  [repo](https://github.com/4rsh14/trace-linux) ·
+  [site](https://4rsh14.github.io/trace-linux/)
+- **Linux server edition (headless)** — web dashboard + TUI for servers/SSH/systemd:
+  [repo](https://github.com/4rsh14/trace-linux-server) ·
+  [site](https://4rsh14.github.io/trace-linux-server/)
+- **Main page:** [4rsh14.github.io](https://4rsh14.github.io/)
+
 ## Upstream
 
 Original project: <https://github.com/sajjadmrx/Trace>
