@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="tile" x2=".35" y2="1">
+      <stop stop-color="#234259"/><stop offset=".48" stop-color="#102237"/><stop offset="1" stop-color="#060f1d"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".3" y2="1">
+      <stop stop-color="#82bdd1"/><stop offset=".48" stop-color="#2b5776"/><stop offset="1" stop-color="#132a44"/>
+    </linearGradient>
+    <linearGradient id="pulse">
+      <stop stop-color="#3ca5ff"/><stop offset=".46" stop-color="#26e0ff"/><stop offset="1" stop-color="#69ffcf"/>
+    </linearGradient>
+    <path id="wave" d="M33 132H66L90 65L124 193L155 99L172 132H207"/>
+    <filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.1" fill="#91cafd" opacity=".24"/></pattern>
+  </defs>
+  <rect x="5" y="5" width="246" height="246" rx="58" fill="url(#tile)" stroke="url(#rim)" stroke-width="4"/>
+  <rect x="15" y="15" width="226" height="226" rx="51" fill="url(#dots)"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="16">
+    <use href="#wave" stroke="#00caff" opacity=".45" filter="url(#halo)"/>
+    <use href="#wave" stroke="url(#pulse)"/>
+  </g>
+  <circle cx="211" cy="132" r="16" fill="#72ffda"/>
+  <circle cx="211" cy="132" r="7" fill="#0a3544"/>
+</svg>

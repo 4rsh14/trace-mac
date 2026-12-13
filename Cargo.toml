@@ -1,0 +1,23 @@
+[package]
+name = "trace-mac"
+version = "1.0.0"
+edition = "2024"
+
+[dependencies]
+eframe = { version = "0.31.1", default-features = false, features = ["default_fonts", "glow"] }
+chrono = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+url = "2"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+libc = "0.2"
+
+# On Linux, winit needs a display backend to compile at all; enable
+# wayland+x11 there only (no-op on macOS) so `cargo test` can build
+# the GUI lib on a Linux host. See src/lib.rs.
+[target.'cfg(target_os = "linux")'.dependencies]
+eframe = { version = "0.31.1", default-features = false, features = ["wayland", "x11"] }
+
+[profile.dev]
+debug = 0

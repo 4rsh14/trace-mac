@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="X2FVbDhzrzBcgBtq_Lzo5MQYQcBmM1u5a9_6EHPx3Fo" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace for macOS — live activity monitor</title>
+<meta name="description" content="A live macOS activity monitor for processes, firewall (socketfilterfw) changes, network connections, DNS queries and file activity. Ported from sajjadmrx/Trace (Windows).">
+<meta property="og:title" content="Trace for macOS">
+<meta property="og:description" content="Live macOS activity monitor: processes, socketfilterfw firewall, network, DNS, files, CPU/RAM/disk/GPU.">
+<meta property="og:image" content="assets/upstream/network.png">
+<link rel="icon" href="assets/upstream/Trace.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#0e1217; --panel:#151a21; --panel2:#0f141a; --border:#303947;
+    --text:#ecf1f7; --dim:#a0b0c0; --cyan:#42ddf4; --green:#5be59b;
+    --red:#ff8768; --amber:#ffc353; --purple:#d795ff; --blue:#203951;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "DejaVu Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code,pre{font-family:ui-monospace,"Cascadia Code",Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header.top{position:sticky;top:0;z-index:10;background:rgba(14,18,23,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
+  header.top .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;color:var(--text)}
+  .logo img{width:30px;height:30px}
+  nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
+  nav a{color:var(--dim)}
+  nav a:hover{color:var(--text);text-decoration:none}
+  .hero{padding:56px 0 28px;text-align:center}
+  .hero h1{font-size:clamp(34px,6vw,58px);margin:0 0 10px;letter-spacing:-.02em}
+  .hero h1 .accent{color:var(--cyan)}
+  .hero p.lede{color:var(--dim);font-size:19px;max-width:760px;margin:0 auto 22px}
+  .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+  .badge{border:1px solid var(--border);background:var(--panel);color:var(--dim);border-radius:999px;padding:3px 12px;font-size:13px}
+  .badge b{color:var(--text)}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
+  .btn{display:inline-block;border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:8px;padding:10px 20px;font-weight:600}
+  .btn:hover{text-decoration:none;border-color:var(--cyan)}
+  .btn.primary{background:var(--blue);border-color:var(--cyan);color:var(--cyan)}
+  figure.shot{margin:0 auto 8px;max-width:980px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--panel2)}
+  figure.shot img{display:block;width:100%}
+  figcaption{color:var(--dim);font-size:14px;padding:10px 16px;text-align:center}
+  section{padding:44px 0 8px}
+  h2{font-size:30px;margin:0 0 6px;letter-spacing:-.01em}
+  h2 .accent{color:var(--cyan)}
+  .sub{color:var(--dim);margin:0 0 22px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card p{margin:0;color:var(--dim);font-size:15px}
+  .card .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+  .card .tag.red{color:var(--red)} .card .tag.green{color:var(--green)} .card .tag.amber{color:var(--amber)} .card .tag.purple{color:var(--purple)}
+  pre{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.5}
+  pre .c{color:#6b7d90}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:15px}
+  th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+  th{background:var(--panel2);color:var(--dim);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+  tr:last-child td{border-bottom:none}
+  td code{color:var(--cyan);font-size:13.5px}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .gallery figure{margin:0}
+  .gallery img{width:100%;border-radius:10px;border:1px solid var(--border)}
+  .gallery figcaption{padding:8px 2px}
+  ul.clean{color:var(--dim);padding-left:20px}
+  ul.clean li{margin:6px 0}
+  ul.clean b{color:var(--text)}
+  .note{border-left:3px solid var(--cyan);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;color:var(--dim)}
+  .note b{color:var(--text)}
+  footer{margin-top:60px;border-top:1px solid var(--border);padding:26px 0 40px;color:var(--dim);font-size:14px}
+  footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+  @media(max-width:640px){nav{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="assets/upstream/Trace.svg" alt="">Trace <span style="color:var(--dim);font-weight:400">for macOS</span></a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#run">Run it</a>
+      <a href="#how">How it works</a>
+      <a href="#upstream">Upstream</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <h1>See what your Mac is <span class="accent">really doing</span></h1>
+    <p class="lede">Trace for macOS is a live activity monitor that watches processes, firewall
+      (socketfilterfw) changes, network connections, DNS queries and file activity — with a
+      Task-Manager-style system overview for CPU, RAM, disk and GPU. Select a process,
+      follow its activity on the map, inspect events, and replay saved sessions.</p>
+    <div class="badges">
+      <span class="badge"><b>Rust</b> + egui</span>
+      <span class="badge">macOS · Apple silicon <b>&amp;</b> Intel</span>
+      <span class="badge">NVIDIA · Apple · AMD · Intel GPUs</span>
+      <span class="badge">no kernel modules · no service</span>
+      <span class="badge">69 tests</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="#run">Build &amp; run</a>
+      <a class="btn" href="https://github.com/sajjadmrx/Trace">Original Windows project ↗</a>
+    </div>
+    <figure class="shot">
+      <img src="assets/upstream/activity.png" alt="Original Windows Trace — activity map view (the macOS build uses the identical UI)">
+      <figcaption>The original Windows Trace, activity map — the macOS build inherits this UI unchanged. Native macOS screenshots coming in a later release.</figcaption>
+    </figure>
+  </div>
+
+  <section id="features">
+    <h2>Two tabs, <span class="accent">one monitor</span></h2>
+    <p class="sub">The Activity tab is inherited from the original Windows app; the System tab is new.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag red">Firewall</span>
+        <h3>socketfilterfw change feed</h3>
+        <p>Polls <code>socketfilterfw --getglobalstate</code> and <code>--listapps</code> every 2&nbsp;s: a new app entry is
+           <b>Rule added</b>, a vanished one <b>deleted</b>, a changed state <b>modified</b> — with desktop alerts via <code>osascript</code>.
+           Reads are unprivileged; changes made elsewhere simply appear at the next poll.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Network</span>
+        <h3>Processes &amp; connections</h3>
+        <p>750&nbsp;ms sampling of <code>ps -axo</code> and established TCP sockets (<code>lsof -nP -iTCP -sTCP:ESTABLISHED</code>),
+           diffed into Started / Exited / Child started and TCP active/opened/ended events.</p>
+      </div>
+      <div class="card">
+        <span class="tag">DNS</span>
+        <h3>DNS queries</h3>
+        <p><code>tcpdump</code> sniffing of UDP/53 with query↔response correlation, so you see the name a process asked for and the answers it got. (DoH/DoT apps bypass this, just like on Windows.) Needs root — see full mode below.</p>
+      </div>
+      <div class="card">
+        <span class="tag amber">Files</span>
+        <h3>File activity</h3>
+        <p>Select a process and its open files (from <code>lsof -p &lt;pid&gt;</code>) are re-scanned every 2&nbsp;s: writes, creates and deletes stream into the log (mtime polling — no reads or renames). Transfer sizes come from <code>netstat</code>/<code>lsof</code> socket queues and are approximate.</p>
+      </div>
+      <div class="card">
+        <span class="tag green">System</span>
+        <h3>CPU · RAM · Disk · GPU</h3>
+        <p>btop/Task-Manager style cards: total + per-core CPU (Mach <code>host_processor_info</code>), load average, RAM &amp; swap (<code>vm_stat</code>), per-filesystem usage (<code>statvfs</code>), and a GPU card for NVIDIA (<code>nvidia-smi</code>) and Apple/AMD/Intel (<code>system_profiler</code> + <code>ioreg</code>).</p>
+      </div>
+      <div class="card">
+        <span class="tag purple">Processes</span>
+        <h3>User / System / Kernel scopes</h3>
+        <p>Processes are classified by effective uid from <code>ps</code> — kernel threads aren’t listed by <code>ps</code> on macOS, so the Kernel scope stays empty — with filter chips and %CPU / RSS columns. Click a row to follow it in Activity.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Requests</span>
+        <h3>HTTP inspector</h3>
+        <p>Open a HAR archive or follow a JSONL HTTP log; compare sent/received bodies as JSON, text, headers, form fields or hex — with secret masking. Ported verbatim from upstream.</p>
+      </div>
+      <div class="card">
+        <span class="tag green">History</span>
+        <h3>Export &amp; replay</h3>
+        <p>Export the filtered view as JSON Lines — the exact same format as the Windows app, so logs replay across platforms. Drag &amp; drop a <code>.jsonl</code> file to scrub through history.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What it looks like <span class="accent">upstream</span></h2>
+    <p class="sub">Screenshots from the original Windows Trace by <a href="https://github.com/sajjadmrx/Trace">sajjadmrx</a> — the UI, layout and ideas this port is based on.</p>
+    <div class="gallery">
+      <figure>
+        <img src="assets/upstream/firewall.png" alt="Original Windows Trace — firewall view">
+        <figcaption>Original: Windows Firewall event channel view</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/upstream/network.png" alt="Original Windows Trace — network view">
+        <figcaption>Original: network connections view</figcaption>
+      </figure>
+    </div>
+    <div class="note" style="margin-top:16px">
+      <b>No macOS screenshots yet:</b> the macOS build uses the identical UI, so the upstream captures above show the same windows.
+      Native captures will land in a later release.
+    </div>
+  </section>
+
+  <section id="run">
+    <h2>Run it <span class="accent">yourself</span></h2>
+    <p class="sub">Build requirements: a Rust toolchain (edition 2024) and the Xcode Command Line Tools on a Mac. Runtime tools all ship with macOS — a missing one only disables its feature.</p>
+    <pre><span class="c"># 1 — clone &amp; build</span>
+git clone https://github.com/4rsh14/trace-mac.git
+cd trace-mac
+cargo build --release
+
+<span class="c"># 2a — basic mode (no root): processes, own sockets/files, GPU, System tab</span>
+./scripts/run.sh
+
+<span class="c"># 2b — full mode (sudo): DNS sniffing (tcpdump) + socketfilterfw diffing + all users' processes</span>
+./scripts/run.sh --root</pre>
+    <div class="note" style="margin-top:16px">
+      <b>Full mode:</b> <code>sudo</code> enables DNS sniffing (<code>tcpdump</code> needs root) and other users’ processes;
+      there’s also a <b>sudo</b> button in the toolbar that prompts for your password inside the app.
+      macOS has no Wayland/X11 display-environment problem, so a bare <code>sudo</code> needs no env preservation —
+      though GUI-as-root behaviour (window, dialogs) is best tested on a real Mac.
+    </div>
+    <h3 style="margin-top:22px">Nothing to install at runtime</h3>
+    <pre><span class="c"># Build requirement (once, on a Mac) — provides the SDK to link the macOS frameworks</span>
+xcode-select --install</pre>
+    <ul class="clean">
+      <li><b>Basic mode</b> (unprivileged): full System tab, processes, your own sockets/files, GPU panel.</li>
+      <li><b>Full mode</b> (root): DNS sniffing (<code>tcpdump</code> UDP/53), socketfilterfw firewall feed, other users’ processes.</li>
+      <li>Every runtime tool ships with macOS — <code>ps</code>, <code>lsof</code>, <code>tcpdump</code>, <code>netstat</code>, <code>vm_stat</code>, <code>system_profiler</code>, <code>ioreg</code>, <code>osascript</code>, <code>open</code> — and <code>run.sh</code> warns if any are missing. File pickers and desktop alerts go through <code>osascript</code>; no extra helpers needed.</li>
+      <li>Exports land in <code>~/Library/Application Support/TraceDesk</code> (root’s home — <code>/var/root/Library/Application Support/TraceDesk</code> — in full mode).</li>
+    </ul>
+  </section>
+
+  <section id="how">
+    <h2>How it <span class="accent">works</span></h2>
+    <p class="sub">Same three-thread architecture as the original, with macOS-native sources underneath.</p>
+    <table>
+      <tr><th>Windows (original)</th><th>macOS (this port)</th></tr>
+      <tr><td>ToolHelp process snapshot, every 750&nbsp;ms</td><td><code>ps -axo …</code> scan, every 750&nbsp;ms</td></tr>
+      <tr><td><code>GetExtendedTcpTable</code> (owner PID)</td><td><code>lsof -nP -iTCP -sTCP:ESTABLISHED</code> (owner PID)</td></tr>
+      <tr><td>ETW DNS provider</td><td><code>tcpdump</code> sniffing of UDP/53, query↔response correlation</td></tr>
+      <tr><td>ETW Network byte totals</td><td><code>netstat -anv -p tcp</code> queue deltas + <code>lsof</code> endpoint→PID for the selected process (approximate)</td></tr>
+      <tr><td>ETW FileIO / Registry (selected PID)</td><td>mtime polling: periodic <code>lsof -p &lt;pid&gt;</code> rescan + <code>stat</code> on the selected process’s open files</td></tr>
+      <tr><td>Windows Firewall event channel</td><td><code>socketfilterfw --getglobalstate</code> + <code>--listapps</code> snapshot diffing (2&nbsp;s cadence)</td></tr>
+      <tr><td>Tray balloon notifications</td><td><code>osascript</code> desktop notifications</td></tr>
+      <tr><td><code>GetOpenFileNameW</code> dialog</td><td><code>osascript</code> <code>choose file</code> dialog</td></tr>
+      <tr><td><code>%LOCALAPPDATA%\TraceDesk</code></td><td><code>~/Library/Application Support/TraceDesk</code></td></tr>
+      <tr><td>Administrator elevation (UAC)</td><td><code>sudo</code> via <code>run.sh --root</code> or the in-app sudo prompt</td></tr>
+      <tr><td>— (no equivalent)</td><td><b>New:</b> System tab — CPU/RAM/disk/GPU cards + User/System/Kernel process scopes (Mach + <code>vm_stat</code>)</td></tr>
+    </table>
+    <p class="sub" style="margin-top:16px">Everything runs in userspace: read-only Mach/sysctl calls plus exec of standard tools (<code>ps</code>, <code>lsof</code>, <code>tcpdump</code>, <code>netstat</code>, <code>socketfilterfw</code>, <code>system_profiler</code>, <code>ioreg</code>, <code>osascript</code>). No kernel modules, no service — closing the window ends capture, and a missing tool only disables its feature.</p>
+  </section>
+
+  <section id="upstream">
+    <h2>Credit: the <span class="accent">original idea</span></h2>
+    <p class="sub">Trace for macOS is a port. The first idea, the UI design, the event model, the export/replay format and the HAR inspector all come from:</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Upstream</span>
+        <h3><a href="https://github.com/sajjadmrx/Trace">sajjadmrx/Trace</a></h3>
+        <p>“A live Windows activity monitor for processes, firewall changes and network connections, built with Rust.” The Windows build (EXE/MSI, ETW, tray alerts) lives there; this repository is the macOS counterpart using the same JSONL log format, so your exports replay on either platform.</p>
+      </div>
+      <div class="card">
+        <span class="tag green">What’s new here</span>
+        <h3>macOS-specific work</h3>
+        <p><code>ps</code>/<code>lsof</code> polling, socketfilterfw diffing, tcpdump DNS, mtime-polling file watching, netstat/lsof transfer counters, multi-vendor GPU (NVIDIA/Apple/AMD/Intel), the System tab with scoped processes, and the sudo launch flow — all replacing the Windows APIs one by one.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Trace for macOS — a port of <a href="https://github.com/sajjadmrx/Trace">sajjadmrx/Trace</a>. License follows the upstream repository.</span>
+    <span>Built with Rust + egui · macOS (Apple silicon &amp; Intel)</span>
+  </div>
+</footer>
+
+</body>
+</html>
