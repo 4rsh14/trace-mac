@@ -216,4 +216,4 @@ bundle) must be built on a real Mac or a CI macOS runner.
 ## Upstream
 
 Original project: <https://github.com/sajjadmrx/Trace>
-Released under the MIT License (see LICENSE). Based on sajjadmrx/Trace by sajjadmrx — upstream code remains © its authors; see LICENSE for details.
+Released under the MIT License (see LICENSE and UPSTREAM.md). Based on sajjadmrx/Trace by sajjadmrx — upstream code remains © its authors; see LICENSE for details.
