@@ -1,5 +1,10 @@
 # Trace for macOS
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Platform: macOS](https://img.shields.io/badge/platform-macOS-lightgrey.svg)](#requirements)
+[![Language: Rust](https://img.shields.io/badge/language-Rust-orange.svg)](https://www.rust-lang.org/)
+[![Project site](https://img.shields.io/badge/site-4rsh14.github.io%2Ftrace--mac-42ddf4.svg)](https://4rsh14.github.io/trace-mac/)
+
 A live macOS activity monitor for processes, firewall (socketfilterfw)
 changes, network connections, DNS queries and file activity — built
 with Rust. Ported from [sajjadmrx/Trace](https://github.com/sajjadmrx/Trace)
@@ -8,6 +13,10 @@ with Rust. Ported from [sajjadmrx/Trace](https://github.com/sajjadmrx/Trace)
 Select a process to follow its activity, inspect individual events and
 replay a saved session. The event log format (JSON Lines) is identical
 to the Windows version, so exports replay across platforms.
+
+![Trace activity map view (upstream Windows Trace UI, which the macOS build inherits unchanged)](docs/assets/upstream/activity.webp)
+
+Project page: https://4rsh14.github.io/trace-mac/ · Repo: https://github.com/4rsh14/trace-mac · Linux edition: https://4rsh14.github.io/trace-linux/
 
 > **Permissions:** everything works unprivileged in "basic mode"
 > (processes, own sockets, own files, transfer counters).
@@ -217,3 +226,7 @@ bundle) must be built on a real Mac or a CI macOS runner.
 
 Original project: <https://github.com/sajjadmrx/Trace>
 Released under the MIT License (see LICENSE and UPSTREAM.md). Based on sajjadmrx/Trace by sajjadmrx — upstream code remains © its authors; see LICENSE for details.
+
+## License
+
+MIT. See [LICENSE](LICENSE) and [UPSTREAM.md](UPSTREAM.md) for details.

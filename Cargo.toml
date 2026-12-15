@@ -2,6 +2,13 @@
 name = "trace-mac"
 version = "1.0.0"
 edition = "2024"
+description = "Live macOS activity monitor: processes, firewall, network, DNS, file activity and system metrics"
+repository = "https://github.com/4rsh14/trace-mac"
+homepage = "https://4rsh14.github.io/trace-mac/"
+license = "MIT"
+readme = "README.md"
+keywords = ["monitoring", "activity-monitor", "macos", "network", "firewall"]
+categories = ["command-line-utilities", "development-tools::debugging"]
 
 [dependencies]
 eframe = { version = "0.31.1", default-features = false, features = ["default_fonts", "glow"] }

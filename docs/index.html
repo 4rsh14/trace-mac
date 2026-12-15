@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trace for macOS — live activity monitor</title>
+<title>Trace for macOS — process, firewall &amp; DNS activity monitor</title>
 <meta name="description" content="Live macOS activity monitor: processes, firewall, network, DNS and file activity, plus CPU/RAM/disk/GPU metrics. Rust + egui, ported from Windows Trace.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://4rsh14.github.io/trace-mac/">
@@ -13,6 +13,8 @@
 <meta property="og:title" content="Trace for macOS">
 <meta property="og:description" content="Live macOS activity monitor: processes, socketfilterfw firewall, network, DNS, files, CPU/RAM/disk/GPU.">
 <meta property="og:image" content="https://4rsh14.github.io/trace-mac/assets/upstream/network.png">
+<meta property="og:image:secure_url" content="https://4rsh14.github.io/trace-mac/assets/upstream/network.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="Trace network connections view showing TCP sockets per process">
 <meta property="og:image:width" content="1800">
 <meta property="og:image:height" content="1060">
@@ -24,9 +26,14 @@
 <meta name="twitter:title" content="Trace for macOS — live activity monitor">
 <meta name="twitter:description" content="Live macOS activity monitor: processes, firewall, network, DNS, files, CPU/RAM/GPU.">
 <meta name="twitter:image" content="https://4rsh14.github.io/trace-mac/assets/upstream/network.png">
+<meta name="twitter:image:alt" content="Trace for macOS showing network connections">
+<meta name="twitter:site" content="@qvkem">
+<meta name="twitter:creator" content="@qvkem">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="assets/upstream/Trace.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Trace for macOS","applicationCategory":"System Utilities","operatingSystem":"macOS","description":"Live macOS activity monitor for processes, socketfilterfw firewall changes, network connections, DNS queries and file activity, with CPU/RAM/disk/GPU system metrics.","url":"https://4rsh14.github.io/trace-mac/","codeRepository":"https://github.com/4rsh14/trace-mac","license":"https://opensource.org/licenses/MIT","isBasedOn":"https://github.com/sajjadmrx/Trace","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Arshia","alternateName":"4rsh14","url":"https://4rsh14.github.io/"},"sameAs":["https://github.com/4rsh14/trace-mac","https://4rsh14.github.io/trace-linux/","https://4rsh14.github.io/trace-linux-server/"]}
+{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://4rsh14.github.io/trace-mac/#software","name":"Trace for macOS","applicationCategory":"System Utilities","applicationSubCategory":"System monitoring","operatingSystem":"macOS","description":"Live macOS activity monitor for processes, socketfilterfw firewall changes, network connections, DNS queries and file activity, with CPU/RAM/disk/GPU system metrics.","url":"https://4rsh14.github.io/trace-mac/","codeRepository":"https://github.com/4rsh14/trace-mac","downloadUrl":"https://github.com/4rsh14/trace-mac/releases","softwareVersion":"1.0.0","image":"https://4rsh14.github.io/trace-mac/assets/upstream/network.png","screenshot":"https://4rsh14.github.io/trace-mac/assets/upstream/network.png","license":"https://opensource.org/licenses/MIT","isBasedOn":"https://github.com/sajjadmrx/Trace","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","isAccessibleForFree":true,"keywords":"macos activity monitor, process monitor, firewall, socketfilterfw, network connections, DNS queries, Rust, egui","author":{"@id":"https://4rsh14.github.io/#person"},"publisher":{"@id":"https://4rsh14.github.io/#person"},"dateModified":"2026-12-15","sameAs":["https://github.com/4rsh14/trace-mac","https://4rsh14.github.io/trace-linux/","https://4rsh14.github.io/trace-linux-server/"]},{"@type":"WebPage","@id":"https://4rsh14.github.io/trace-mac/#webpage","url":"https://4rsh14.github.io/trace-mac/","name":"Trace for macOS — process, firewall & DNS activity monitor","inLanguage":"en","isPartOf":{"@id":"https://4rsh14.github.io/#website"},"mainEntity":{"@id":"https://4rsh14.github.io/trace-mac/#software"}}]}
 </script>
 <style>
   :root{
@@ -97,7 +104,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#"><img src="assets/upstream/Trace.svg" alt="Trace logo" title="Trace for macOS" width="30" height="30">Trace <span style="color:var(--dim);font-weight:400">for macOS</span></a>
+    <a class="logo" href="#"><img src="assets/upstream/Trace.svg" alt="" title="Trace for macOS" width="30" height="30">Trace <span style="color:var(--dim);font-weight:400">for macOS</span></a>
     <nav aria-label="Primary">
       <a href="#features">Features</a>
       <a href="#run">Run it</a>
@@ -183,7 +190,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="gallery">
     <h2>What it looks like <span class="accent">upstream</span></h2>
     <p class="sub">Screenshots from the original Windows Trace by <a href="https://github.com/sajjadmrx/Trace">sajjadmrx</a> — the UI, layout and ideas this port is based on.</p>
     <div class="gallery">
@@ -236,6 +243,7 @@ xcode-select --install</pre>
     <h2>How it <span class="accent">works</span></h2>
     <p class="sub">Same three-thread architecture as the original, with macOS-native sources underneath.</p>
     <table>
+      <caption style="caption-side:top;text-align:left;color:var(--dim);font-size:14px;padding:0 0 8px">Windows Trace data sources and their macOS equivalents in this port.</caption>
       <thead>
         <tr><th scope="col">Windows (original)</th><th scope="col">macOS (this port)</th></tr>
       </thead>
