@@ -2,14 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="google-site-verification" content="X2FVbDhzrzBcgBtq_Lzo5MQYQcBmM1u5a9_6EHPx3Fo" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trace for macOS — live activity monitor</title>
-<meta name="description" content="A live macOS activity monitor for processes, firewall (socketfilterfw) changes, network connections, DNS queries and file activity. Ported from sajjadmrx/Trace (Windows).">
+<meta name="description" content="Live macOS activity monitor: processes, firewall (socketfilterfw) changes, network, DNS queries, file activity and CPU/RAM/disk/GPU. Ported from Windows Trace.">
+<link rel="canonical" href="https://4rsh14.github.io/trace-mac/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Arshia (4rsh14)">
+<meta name="theme-color" content="#0e1217">
 <meta property="og:title" content="Trace for macOS">
 <meta property="og:description" content="Live macOS activity monitor: processes, socketfilterfw firewall, network, DNS, files, CPU/RAM/disk/GPU.">
-<meta property="og:image" content="assets/upstream/network.png">
+<meta property="og:image" content="https://4rsh14.github.io/trace-mac/assets/upstream/network.png">
+<meta property="og:image:alt" content="Trace network connections view showing TCP sockets per process">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="1060">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://4rsh14.github.io/trace-mac/">
+<meta property="og:site_name" content="Trace for macOS">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trace for macOS — live activity monitor">
+<meta name="twitter:description" content="Live macOS activity monitor: processes, firewall, network, DNS, files, CPU/RAM/GPU.">
+<meta name="twitter:image" content="https://4rsh14.github.io/trace-mac/assets/upstream/network.png">
 <link rel="icon" href="assets/upstream/Trace.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Trace for macOS","applicationCategory":"System Utilities","operatingSystem":"macOS","description":"Live macOS activity monitor for processes, socketfilterfw firewall changes, network connections, DNS queries and file activity, with CPU/RAM/disk/GPU system metrics.","url":"https://4rsh14.github.io/trace-mac/","codeRepository":"https://github.com/4rsh14/trace-mac","license":"https://opensource.org/licenses/MIT","isBasedOn":"https://github.com/sajjadmrx/Trace","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Arshia","alternateName":"4rsh14","url":"https://4rsh14.github.io/"},"sameAs":["https://github.com/4rsh14/trace-mac","https://4rsh14.github.io/trace-linux/","https://4rsh14.github.io/trace-linux-server/"]}
+</script>
 <style>
   :root{
     --bg:#0e1217; --panel:#151a21; --panel2:#0f141a; --border:#303947;
@@ -72,15 +89,15 @@
   .note b{color:var(--text)}
   footer{margin-top:60px;border-top:1px solid var(--border);padding:26px 0 40px;color:var(--dim);font-size:14px}
   footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
-  @media(max-width:640px){nav{display:none}}
+  @media(max-width:640px){header.top .wrap{flex-wrap:wrap}nav{margin-left:0;flex-basis:100%;gap:14px;font-size:14px}}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#"><img src="assets/upstream/Trace.svg" alt="">Trace <span style="color:var(--dim);font-weight:400">for macOS</span></a>
-    <nav>
+    <a class="logo" href="#"><img src="assets/upstream/Trace.svg" alt="Trace logo">Trace <span style="color:var(--dim);font-weight:400">for macOS</span></a>
+    <nav aria-label="Primary">
       <a href="#features">Features</a>
       <a href="#run">Run it</a>
       <a href="#how">How it works</a>
@@ -90,10 +107,10 @@
   </div>
 </header>
 
-<div class="wrap">
+<main class="wrap">
 
   <div class="hero">
-    <h1>See what your Mac is <span class="accent">really doing</span></h1>
+    <h1>Trace for macOS: see what your Mac is <span class="accent">really doing</span></h1>
     <p class="lede">Trace for macOS is a live activity monitor that watches processes, firewall
       (socketfilterfw) changes, network connections, DNS queries and file activity — with a
       Task-Manager-style system overview for CPU, RAM, disk and GPU. Select a process,
@@ -110,7 +127,7 @@
       <a class="btn" href="https://github.com/sajjadmrx/Trace">Original Windows project ↗</a>
     </div>
     <figure class="shot">
-      <img src="assets/upstream/activity.png" alt="Original Windows Trace — activity map view (the macOS build uses the identical UI)">
+      <img src="assets/upstream/activity.png" width="1800" height="1060" fetchpriority="high" decoding="async" alt="Original Windows Trace — activity map view (the macOS build uses the identical UI)">
       <figcaption>The original Windows Trace, activity map — the macOS build inherits this UI unchanged. Native macOS screenshots coming in a later release.</figcaption>
     </figure>
   </div>
@@ -170,11 +187,11 @@
     <p class="sub">Screenshots from the original Windows Trace by <a href="https://github.com/sajjadmrx/Trace">sajjadmrx</a> — the UI, layout and ideas this port is based on.</p>
     <div class="gallery">
       <figure>
-        <img src="assets/upstream/firewall.png" alt="Original Windows Trace — firewall view">
+        <img src="assets/upstream/firewall.png" width="1800" height="1060" loading="lazy" decoding="async" alt="Original Windows Trace — firewall view showing Windows Firewall events">
         <figcaption>Original: Windows Firewall event channel view</figcaption>
       </figure>
       <figure>
-        <img src="assets/upstream/network.png" alt="Original Windows Trace — network view">
+        <img src="assets/upstream/network.png" width="1800" height="1060" loading="lazy" decoding="async" alt="Original Windows Trace — network view showing TCP connections per process">
         <figcaption>Original: network connections view</figcaption>
       </figure>
     </div>
@@ -218,7 +235,10 @@ xcode-select --install</pre>
     <h2>How it <span class="accent">works</span></h2>
     <p class="sub">Same three-thread architecture as the original, with macOS-native sources underneath.</p>
     <table>
-      <tr><th>Windows (original)</th><th>macOS (this port)</th></tr>
+      <thead>
+        <tr><th scope="col">Windows (original)</th><th scope="col">macOS (this port)</th></tr>
+      </thead>
+      <tbody>
       <tr><td>ToolHelp process snapshot, every 750&nbsp;ms</td><td><code>ps -axo …</code> scan, every 750&nbsp;ms</td></tr>
       <tr><td><code>GetExtendedTcpTable</code> (owner PID)</td><td><code>lsof -nP -iTCP -sTCP:ESTABLISHED</code> (owner PID)</td></tr>
       <tr><td>ETW DNS provider</td><td><code>tcpdump</code> sniffing of UDP/53, query↔response correlation</td></tr>
@@ -230,6 +250,7 @@ xcode-select --install</pre>
       <tr><td><code>%LOCALAPPDATA%\TraceDesk</code></td><td><code>~/Library/Application Support/TraceDesk</code></td></tr>
       <tr><td>Administrator elevation (UAC)</td><td><code>sudo</code> via <code>run.sh --root</code> or the in-app sudo prompt</td></tr>
       <tr><td>— (no equivalent)</td><td><b>New:</b> System tab — CPU/RAM/disk/GPU cards + User/System/Kernel process scopes (Mach + <code>vm_stat</code>)</td></tr>
+      </tbody>
     </table>
     <p class="sub" style="margin-top:16px">Everything runs in userspace: read-only Mach/sysctl calls plus exec of standard tools (<code>ps</code>, <code>lsof</code>, <code>tcpdump</code>, <code>netstat</code>, <code>socketfilterfw</code>, <code>system_profiler</code>, <code>ioreg</code>, <code>osascript</code>). No kernel modules, no service — closing the window ends capture, and a missing tool only disables its feature.</p>
   </section>
@@ -251,7 +272,7 @@ xcode-select --install</pre>
     </div>
   </section>
 
-</div>
+</main>
 
 <footer>
   <div class="wrap">
