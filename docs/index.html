@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trace for macOS — live activity monitor</title>
-<meta name="description" content="Live macOS activity monitor: processes, firewall (socketfilterfw) changes, network, DNS queries, file activity and CPU/RAM/disk/GPU. Ported from Windows Trace.">
+<meta name="description" content="Live macOS activity monitor: processes, firewall, network, DNS and file activity, plus CPU/RAM/disk/GPU metrics. Rust + egui, ported from Windows Trace.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://4rsh14.github.io/trace-mac/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="Arshia (4rsh14)">
@@ -96,7 +97,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#"><img src="assets/upstream/Trace.svg" alt="Trace logo">Trace <span style="color:var(--dim);font-weight:400">for macOS</span></a>
+    <a class="logo" href="#"><img src="assets/upstream/Trace.svg" alt="Trace logo" width="30" height="30">Trace <span style="color:var(--dim);font-weight:400">for macOS</span></a>
     <nav aria-label="Primary">
       <a href="#features">Features</a>
       <a href="#run">Run it</a>
